@@ -1,0 +1,28 @@
+const gridContainer = document.querySelector('#gridContainer');
+const resetBtn = document.querySelector('#resetButton');
+const MAX_GRID_SIZE = 100;
+const INITIAL_GRID_SIZE = 16;
+
+const clearGrid = () => {
+    while (gridContainer.firstChild !== null) {
+        gridContainer.firstChild.remove();
+    }
+}
+
+const createGrid = (gridSize) => {
+    clearGrid();
+    const squareSize = gridContainer.clientWidth/ gridSize;
+    let totalSquare = gridSize * gridSize;
+
+    for (let i = 0; i < totalSquare; i++) {
+        const gridSquare = document.createElement('div');
+        gridSquare.classList.add('grid-square');
+        gridSquare.style.width = `${squareSize}px`;
+        gridSquare.style.height = `${squareSize}px`;
+
+        gridContainer.appendChild(gridSquare);
+    }
+}
+
+createGrid(INITIAL_GRID_SIZE);
+
