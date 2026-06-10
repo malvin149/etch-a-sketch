@@ -20,6 +20,9 @@ const createGrid = (gridSize) => {
         gridSquare.style.width = `${squareSize}px`;
         gridSquare.style.height = `${squareSize}px`;
 
+        gridSquare.addEventListener('mouseover', () => {
+            gridSquare.style.backgroundColor = 'black';
+        })
         gridContainer.appendChild(gridSquare);
     }
 }
