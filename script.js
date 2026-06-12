@@ -22,9 +22,16 @@ const createGrid = (gridSize) => {
         gridSquare.classList.add('grid-square');
         gridSquare.style.width = `${squareSize}px`;
         gridSquare.style.height = `${squareSize}px`;
+        gridSquare.dataset.hits = 0;
 
         gridSquare.addEventListener('mouseover', () => {
-            gridSquare.style.backgroundColor = 'black';
+            // PROGRESSIVE DARKENING LOGIC
+            let hits = Number(gridSquare.dataset.hits);
+            hits++;
+
+            gridSquare.dataset.hits = hits;
+            let a = hits / 10;
+            gridSquare.style.backgroundColor = `rgba(0, 0, 0, ${a})`;
         })
         gridContainer.appendChild(gridSquare);
     }
