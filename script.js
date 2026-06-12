@@ -1,26 +1,17 @@
+// VARIABLES AND CONSTANTS
 const gridContainer = document.querySelector('#gridContainer');
 const resetBtn = document.querySelector('#resetButton');
 const MAX_GRID_SIZE = 100;
 const INITIAL_GRID_SIZE = 16;
 
+// HELPER FUNCTION
 const clearGrid = () => {
     while (gridContainer.firstChild !== null) {
         gridContainer.firstChild.remove();
     }
 }
 
-const handleNewGrid = () => {
-    let input = prompt('Please choose a grid size between 1 and 100');
-    if (input === null) return;
-    input = Number(input);
-
-    if (isNaN(input) || input === 0 || input < 0 || input > MAX_GRID_SIZE) {
-        alert(`Please enter a number between 1 and 100`)
-    } else {
-        createGrid(input)
-    }
-}
-
+// MAIN FUNCTION
 const createGrid = (gridSize) => {
     clearGrid();
     const squareSize = gridContainer.clientWidth/ gridSize;
@@ -39,7 +30,18 @@ const createGrid = (gridSize) => {
     }
 }
 
+const handleNewGrid = () => {
+    let input = prompt('Please choose a grid size between 1 and 100');
+    if (input === null) return;
+    input = Number(input);
+
+    if (isNaN(input) || input === 0 || input < 0 || input > MAX_GRID_SIZE) {
+        alert(`Please enter a number between 1 and 100`)
+    } else {
+        createGrid(input)
+    }
+}
+
+// EVENTS AND INITIALIZATION
 resetBtn.addEventListener('click', handleNewGrid);
 createGrid(INITIAL_GRID_SIZE);
-
-
