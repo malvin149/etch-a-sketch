@@ -9,6 +9,18 @@ const clearGrid = () => {
     }
 }
 
+const handleNewGrid = () => {
+    let input = prompt('Please choose a grid size between 1 and 100');
+    if (input === null) return;
+    input = Number(input);
+
+    if (isNaN(input) || input === 0 || input < 0 || input > MAX_GRID_SIZE) {
+        alert(`Please enter a number between 1 and 100`)
+    } else {
+        createGrid(input)
+    }
+}
+
 const createGrid = (gridSize) => {
     clearGrid();
     const squareSize = gridContainer.clientWidth/ gridSize;
@@ -27,5 +39,7 @@ const createGrid = (gridSize) => {
     }
 }
 
+resetBtn.addEventListener('click', handleNewGrid);
 createGrid(INITIAL_GRID_SIZE);
+
 
